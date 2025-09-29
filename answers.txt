@@ -1,0 +1,22 @@
+Time (s)
+25 |                                                       * (100MB, 22.32s)
+20 |
+15 |                                       * (10MB, 3.482s)
+10 |                        * (1MB, 0.381s)
+ 5 |             * (100KB, 0.027s)
+ 0 |  * (1KB, 0.0005s)   * (10KB, 0.0033s)
+    +------------------------------------------------------
+     0        20        40        60        80        100  File Size (MB)
+
+
+1KB file: 539 microseconds 
+10KB file: 3292 microseconds
+100KB file: 27045 microseconds
+1MB file: 381114 microseconds
+10MB file: 3.482e+06 microseconds
+100MB file: 2.232e+07 microseconds
+
+
+The bottleneck in the program comes from the small buffer size of 256 bytes. For small files, this overhead isn’t noticeable, but as file sizes grow, 
+the number of transfer requests increases drastically, and each request adds communication overhead. This causes large files to take much longer to transfer. 
+By increasing the buffer size, fewer requests would be needed, reducing overhead and speeding up file transfers.
